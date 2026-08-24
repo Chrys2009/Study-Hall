@@ -7,19 +7,19 @@ const dashboard = () => {
 let materia = [] 
 
  function adicionar(){
-    let input = document.getElementById('Materias_')
+    let input = document.getElementById('materias_')
     let NomeM = input.value.trim()
 
     if (NomeM === "") {
      return
 } materia.push(NomeM)
-input.value = ""
+  input.value = ""
 
      atualizar()
 }
 
   function remover(){
-      let input = document.getElementById('Materias_')
+      let input = document.getElementById('materias_')
       let NomeM = input.value.trim()
 
       if (NomeM === "") {
