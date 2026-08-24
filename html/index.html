@@ -42,8 +42,6 @@
                 <h2>Matérias</h2>
                 <img src="/Study-Hall/imagens/materias.webp" alt="materias" class="icon">
                 <span id="mat_quant">0</span>
-
-                <ul id="lista_materias"> </ul>
             </div>
 
             <div id="pendentes">
@@ -62,26 +60,25 @@
                 <div id="inputs_">
                     <input type="text" name="materiais" id="materias_" placeholder="Adicione uma matéria" class="input">
                     <button onclick="adicionar()" id="add">Adicionar</button>
-                    <button onclick="remover()" id="rem">Remover</button>
                 </div>
     
                 <div id="inputs_">
                     <input type="text" name="tarefas" id="tarefas_" placeholder="Adicione uma tarefa" class="input">
                     <button onclick="adicionar_tar()" id="add">Adicionar</button>
-                    <button onclick="remover_tar()" id="rem">Remover</button>
                 </div>
             </div>
         </div>
 
+        <button id="rem" onclick="mostrar()">Mostrar Matérias</button>
+
+        <dialog id="window">
+            <h1>Suas matérias</h1>
+            <div id="lista"></div>
+            <button onclick="fechar()" id="add" class="close">Fechar</button>
+        </dialog>
+
         <table>
-            <thead>
-                <tr>
-                    <th>Nome da Tarefa</th>
-                    <th>Matéria</th>
-                    <th>Status</th>
-                    <th>Concluir/Desconcluir</th>
-                </tr>
-            </thead>
+            <thead id="thead"></thead>
             <tbody id="tbody"></tbody>
         </table>
     </main>
