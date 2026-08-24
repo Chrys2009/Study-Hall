@@ -1,52 +1,50 @@
+let materias = [];
+let tarefas = [];
+
 const dashboard = () => {
     let dashboard = document.getElementById('dashboard');
 
     dashboard.classList.toggle('active');
 }
 
-let materia = [] 
+const adicionar = () => {
+    let inputMateria = document.getElementById('materias_');
+    let add_materia = inputMateria.value.trim()
 
- function adicionar(){
-    let input = document.getElementById('Materias_')
-    let NomeM = input.value.trim()
 
-    if (NomeM === "") {
-     return
-} materia.push(NomeM)
-input.value = ""
-
-     atualizar()
+    if(add_materia === ""){
+        alert('Preencha todos os campos');
+        return
+    }else {
+        materias.push(add_materia);
+        atualizar();
+        inputMateria.value = "";
+        inputMateria.focus();
+    }
 }
 
-  function remover(){
-      let input = document.getElementById('Materias_')
-      let NomeM = input.value.trim()
+const adicionar_tar = () => {
+    let inputTarefa = document.getElementById('tarefas_')
+    let add_tarefa = inputTarefa.value.trim()
 
-      if (NomeM === "") {
-          return 
-      } 
-      let index = materia.indexOf(NomeM)
-      if (index === -1) {
-          return 
-      }
-      materia.splice(index, 1)
-      input.value = ""
+    if(add_tarefa === ""){
+        alert("preencha todos os campos")
+    }else {
+        let def_mat = window.prompt("Qual a Matéria da tarefa")
+        
+    }
+}
 
-      atualizar()
-  } 
+const atualizar = () => {
+    let tbody = document.getElementById('tbody')
 
-  function atualizar() {
-      let lista = document.getElementById('lista_materias')
+    tbody.innerHTML = "";
 
-      lista.innerHTML = ""
-      materia.forEach(function(materia) {
-
-          let item = document.createElement("li")
-          item.textcontext = materia
-
-          lista.appendChild(item)
-          
-      } )
-      document.getElementById("mat_quant").textContext =
-          materia.length
-  }
+    materias.forEach((materia) => {
+        tbody.innerHTML += `
+            <tr>
+                <td></td>
+            </tr>
+        `
+    })
+}

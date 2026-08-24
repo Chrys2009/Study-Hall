@@ -159,3 +159,11 @@ button{
     border-radius: 5px;
     border: solid 1px;
 }
+
+table{
+    border-collapse: collapse;
+}
+
+th{
+    border: solid black 2px;
+}
